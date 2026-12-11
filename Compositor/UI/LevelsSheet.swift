@@ -57,7 +57,7 @@ struct LevelsSheet: View {
                         edit?.sampleMode = edit?.sampleMode == mode ? nil : mode
                         session.brushRevision += 1
                     } label: {
-                        Label(L10n.ax(mode.rawValue, systemImage: "eyedropper"))
+                        Label(L10n.ax(mode.rawValue), systemImage: "eyedropper"))
                     }.tint(edit?.sampleMode == mode ? .accentColor : .secondary)
                 }
             }
@@ -75,7 +75,7 @@ struct LevelsSheet: View {
             }
             // Not for an adjustment layer: its eye in the layers panel shows the picture without it.
             if session.adjustmentOriginal == nil {
-                Toggle(L10n.ax("Preview", isOn: Binding(get: { edit?.preview ?? true }, set: {
+                Toggle(L10n.ax("Preview"), isOn: Binding(get: { edit?.preview ?? true }, set: {
                     session.updateLevels(settings, preview: $0)
                 }))).configuredNativeShortcut("p", modifiers: .option)
             }

@@ -106,7 +106,7 @@ private struct GeneralSettings: View {
                         }
                         .accessibilityHidden(true)
                         Spacer()
-                        Toggle(L10n.ax("Allow MCP control", isOn: Binding(get: { access == .allowed }, set: {
+                        Toggle(L10n.ax("Allow MCP control"), isOn: Binding(get: { access == .allowed }, set: {
                             access = $0 ? .allowed : .denied
                         })))
                         .toggleStyle(.switch)

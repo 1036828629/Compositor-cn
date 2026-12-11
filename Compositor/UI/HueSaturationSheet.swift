@@ -50,7 +50,7 @@ struct HueSaturationSheet: View {
                 Toggle("Apply outside this range instead", isOn: settings.invertRange)
             }
             HStack(spacing: 18) {
-                Toggle(L10n.ax("Colorize", isOn: Binding(get: { current.colorize }, set: { colorize in
+                Toggle(L10n.ax("Colorize"), isOn: Binding(get: { current.colorize }, set: { colorize in
                     // Photoshop starts colorizing at hue 0, saturation 25.
                     settings.wrappedValue = colorize ? .colorizeStart : HueSaturationSettings()
                 })))

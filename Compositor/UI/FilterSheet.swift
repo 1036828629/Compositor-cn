@@ -196,7 +196,7 @@ struct FilterSheet: View {
             }
             // Not for an adjustment layer: its eye in the layers panel shows the picture without it.
             if session.adjustmentOriginal == nil {
-                Toggle(L10n.ax("Preview", isOn: Binding(get: { edit?.preview ?? true },
+                Toggle(L10n.ax("Preview"), isOn: Binding(get: { edit?.preview ?? true },
                                                 set: { session.updateFilter(settings, preview: $0) })))
             }
             if let error = edit?.previewError {

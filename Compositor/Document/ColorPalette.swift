@@ -331,21 +331,21 @@ enum ColorPickerTarget: Equatable {
     /// A dialog's own color, such as Export JPEG's background for transparency. The dialog is told as it changes.
     case dialog(title: String)
     var title: String {
-        L10n.ax(
+        let key: String
         switch self {
-        case .text: return "Color Picker (Text Color)"
-        case .shapeFill: return "Color Picker (Fill Color)"
-        case .shapeStroke: return "Color Picker (Stroke Color)"
-        case .effect(let kind): return "Color Picker (\(kind.rawValue) Color)"
-        case .palette(let background): return background ? "Color Picker (Background Color)" : "Color Picker (Foreground Color)"
-        case .gradientMap(let highlights): return highlights ? "Color Picker (Gradient Map Highlights)" : "Color Picker (Gradient Map Shadows)"
-        case .vignette: return "Color Picker (Vignette Color)"
-        case .rimLight(let index): return "Color Picker (Light \(index + 1))"
-        case .volumetricLight: return "Color Picker (Light Color)"
-        case .dither(let light): return light ? "Color Picker (Light Color)" : "Color Picker (Dark Color)"
-        case .dialog(let title): return "Color Picker (\(title))"
+        case .text: key = "Color Picker (Text Color)"
+        case .shapeFill: key = "Color Picker (Fill Color)"
+        case .shapeStroke: key = "Color Picker (Stroke Color)"
+        case .effect(let kind): key = "Color Picker (\(kind.rawValue) Color)"
+        case .palette(let background): key = background ? "Color Picker (Background Color)" : "Color Picker (Foreground Color)"
+        case .gradientMap(let highlights): key = highlights ? "Color Picker (Gradient Map Highlights)" : "Color Picker (Gradient Map Shadows)"
+        case .vignette: key = "Color Picker (Vignette Color)"
+        case .rimLight(let index): key = "Color Picker (Light \(index + 1))"
+        case .volumetricLight: key = "Color Picker (Light Color)"
+        case .dither(let light): key = light ? "Color Picker (Light Color)" : "Color Picker (Dark Color)"
+        case .dialog(let title): key = "Color Picker (\(title))"
         }
-        )
+        return L10n.ax(key)
     }
 }
 
