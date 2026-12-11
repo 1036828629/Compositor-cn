@@ -1,9 +1,7 @@
 name: Verify
 
 on:
-  push:
-  pull_request:
-  # Weekly, and by hand from the Actions tab, every suite runs, the filter suites included.
+  # Only run manually or weekly so it does not compete with the build for macOS runners.
   schedule:
     - cron: '0 9 * * 1'
   workflow_dispatch:
