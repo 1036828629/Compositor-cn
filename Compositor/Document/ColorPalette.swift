@@ -331,6 +331,7 @@ enum ColorPickerTarget: Equatable {
     /// A dialog's own color, such as Export JPEG's background for transparency. The dialog is told as it changes.
     case dialog(title: String)
     var title: String {
+        L10n.ax(
         switch self {
         case .text: return "Color Picker (Text Color)"
         case .shapeFill: return "Color Picker (Fill Color)"
@@ -344,6 +345,7 @@ enum ColorPickerTarget: Equatable {
         case .dither(let light): return light ? "Color Picker (Light Color)" : "Color Picker (Dark Color)"
         case .dialog(let title): return "Color Picker (\(title))"
         }
+        )
     }
 }
 

@@ -117,13 +117,13 @@ struct ExportAsSheet: View {
                         .accessibilityLabel(isGIFPreviewPlaying ? "Pause animation preview" : "Play animation preview")
                 }
                 Button("Fit") { zoom = nil }.disabled(zoom == nil)
-                    .help("Show the whole image (⌘0)")
+                    .help(L10n.help("Show the whole image (⌘0)"))
                 Button { zoomBy(1) } label: { Image(systemName: "plus.magnifyingglass") }
                     .disabled(JPEGPreview.step(from: shownZoom, in: 1) == nil)
-                    .help("Zoom in (⌘+), now \(percent). At 100% each pixel of the export is one pixel of the screen")
+                    .help(L10n.help("Zoom in (⌘+), now \(percent). At 100% each pixel of the export is one pixel of the screen"))
                 Button { zoomBy(-1) } label: { Image(systemName: "minus.magnifyingglass") }
                     .disabled(JPEGPreview.step(from: shownZoom, in: -1) == nil)
-                    .help("Zoom out (⌘−), now \(percent)")
+                    .help(L10n.help("Zoom out (⌘−), now \(percent)"))
             }
             .padding(.bottom, -8)
             ZStack {
@@ -136,7 +136,7 @@ struct ExportAsSheet: View {
                     ProgressView().padding().background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8))
                 }
             }.frame(width: JPEGPreview.frame.width, height: JPEGPreview.frame.height).clipped()
-                .help("Enabled masks apply here, as on the canvas. Drag or scroll to move around; double-click switches between Fit and 100%.")
+                .help(L10n.help("Enabled masks apply here, as on the canvas. Drag or scroll to move around; double-click switches between Fit and 100%."))
             Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 12, verticalSpacing: 12) {
                 GridRow {
                     Text("Format")
@@ -155,16 +155,16 @@ struct ExportAsSheet: View {
                 GridRow {
                     Text("Size")
                     HStack(spacing: 6) {
-                        sizeField(width, set: setWidth).help("Width in pixels; the height follows, keeping the proportions")
+                        sizeField(width, set: setWidth).help(L10n.help("Width in pixels; the height follows, keeping the proportions"))
                         Text("×").foregroundStyle(.secondary)
-                        sizeField(height, set: setHeight).help("Height in pixels; the width follows, keeping the proportions")
+                        sizeField(height, set: setHeight).help(L10n.help("Height in pixels; the width follows, keeping the proportions"))
                         Text("px").foregroundStyle(.secondary)
                         Menu("\(scalePercent)%") {
                             ForEach([25, 50, 75, 100, 200], id: \.self) { percent in
                                 Button("\(percent)%") { setScale(Double(percent) / 100) }
                             }
                         }
-                        .fixedSize().help("Scale the export: the document stays as it is")
+                        .fixedSize().help(L10n.help("Scale the export: the document stays as it is"))
                     }
                 }
                 }
@@ -181,7 +181,7 @@ struct ExportAsSheet: View {
                         HStack {
                             AppSlider(value: $options.quality, in: 0...1, step: 0.01).frame(width: 300)
                             // WebP at 100% is lossless: every pixel kept, as in a PNG.
-                            Text(format == .webp && options.quality >= 1 ? "Lossless" : "\(Int((options.quality * 100).rounded()))%")
+                            Text(L10n.ax(format == .webp && options.quality >= 1 ? "Lossless" : "\(Int((options.quality * 100).rounded()))%"))
                                 .monospacedDigit().frame(width: format == .webp ? 60 : 45, alignment: .trailing)
                         }
                         .help(format == .webp ? "At 100%, WebP is lossless: every pixel is kept, as in a PNG." : "")
@@ -192,7 +192,7 @@ struct ExportAsSheet: View {
                         Text("Depth")
                         Toggle("16 bits per channel", isOn: $sixteenBit)
                             .toggleStyle(.checkbox)
-                            .help("Keep the 16-bit layers' full precision, in a file about twice the size")
+                            .help(L10n.help("Keep the 16-bit layers' full precision, in a file about twice the size"))
                     }
                 }
                 if takesCMYK {
@@ -204,7 +204,7 @@ struct ExportAsSheet: View {
                             // can be loaded here too.
                             if cmyk {
                                 Button("Load Profile…") { loadProfile() }
-                                    .help("Use a CMYK ICC profile, such as the one your printer gave you")
+                                    .help(L10n.help("Use a CMYK ICC profile, such as the one your printer gave you"))
                             }
                         }
                     }
@@ -236,7 +236,7 @@ struct ExportAsSheet: View {
                         Text("Transparency")
                         Toggle("Keep transparent areas", isOn: $gifOptions.keepsTransparency)
                             .toggleStyle(.checkbox)
-                            .help("GIF keeps fully transparent or opaque pixels; soft edges use a 50% threshold.")
+                            .help(L10n.help("GIF keeps fully transparent or opaque pixels; soft edges use a 50% threshold."))
                     }
                     GridRow {
                         Text("Frames")
@@ -248,22 +248,22 @@ struct ExportAsSheet: View {
                     GridRow {
                         Text("Background")
                         DialogColorSwatch(title: "Export Background", color: format == .gif ? gifMatte : matte, session: session)
-                            .help("Color that fills transparent areas")
+                            .help(L10n.help("Color that fills transparent areas"))
                     }
                 }
             }
             HStack(spacing: 12) {
-                Text(format == .psd ? "Layers, folders and masks kept · sRGB"
+                Text(L10n.ax(format == .psd ? "Layers, folders and masks kept · sRGB"
                      : format == .channelPack ? "Each channel from a layer, read as grayscale · PNG"
                      : format == .gif ? "Up to 256 colors · sRGB" : format == .exr ? "Brighter than white kept · Transparency kept"
                      : takesCMYK && cmyk ? "CMYK – \(profile?.name ?? "No profile")"
-                     : format == .png || format == .tiff ? "Transparency kept · sRGB" : "sRGB")
+                     : format == .png || format == .tiff ? "Transparency kept · sRGB" : "sRGB"))
                     .foregroundStyle(.secondary)
                 Spacer()
                 if isReady, let result {
                     Text(ByteCountFormatter.string(fromByteCount: Int64(result.data.count), countStyle: .file)).monospacedDigit()
                 } else if error == nil {
-                    Text(format == .gif ? gifProgress.map { "Encoding frame \(min($0.completed + 1, $0.total)) of \($0.total)…" } ?? "Updating…" : "Updating…")
+                    Text(L10n.ax(format == .gif ? gifProgress.map { "Encoding frame \(min($0.completed + 1, $0.total)) of \($0.total)…" } ?? "Updating…" : "Updating…"))
                         .foregroundStyle(.secondary).monospacedDigit()
                 }
                 Button("Cancel") { DialogColorSwatch.closePicker(session); finish(nil) }.configuredNativeShortcut(.escape)
@@ -400,18 +400,18 @@ struct ExportAsSheet: View {
     /// RGB or CMYK: one small menu, as few need CMYK. The profile CMYK goes through is View › CMYK › Profile's, named in
     /// the line under the settings.
     private var colorMenu: some View {
-        Menu(cmyk ? "CMYK" : "RGB") {
+        Menu(L10n.ax(cmyk ? "CMYK" : "RGB")) {
             Toggle("RGB", isOn: Binding(get: { !cmyk }, set: { if $0 { cmyk = false } }))
             Toggle("CMYK", isOn: Binding(get: { cmyk }, set: { if $0 { cmyk = true } }))
         }
         .menuStyle(.button).buttonStyle(.bordered).fixedSize()
-        .help("CMYK writes a printer's inks through the profile in View › CMYK › Profile")
+        .help(L10n.help("CMYK writes a printer's inks through the profile in View › CMYK › Profile"))
     }
 
     private func loadProfile() {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [UTType(filenameExtension: "icc") ?? .data, UTType(filenameExtension: "icm") ?? .data]
-        panel.message = "Choose a CMYK ICC profile, such as the one your printer gave you"
+        panel.message = L10n.msg("Choose a CMYK ICC profile, such as the one your printer gave you")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do { session.proofProfile = try CMYK.load(url) }
         catch { self.error = error.localizedDescription }
@@ -428,7 +428,7 @@ struct ExportAsSheet: View {
             }
             .pickerStyle(.inline).labelsHidden()
         } label: {
-            Text(chosen ? format.rawValue : "More")
+            Text(L10n.ax(chosen ? format.rawValue : "More"))
         }
         .menuStyle(.button).fixedSize()
         .help("Other formats: WebP for the web, TIFF, PDF and GIF\(others.contains(.exr) ? ", EXR to keep light brighter than white" : ""), Channel Pack for game textures, and PSD to keep the layers for Photoshop")
@@ -447,7 +447,7 @@ struct ExportAsSheet: View {
             }
         }
         .labelsHidden().frame(width: 260)
-        .help("What fills the \(channel.rawValue.lowercased()) channel: a layer or group read as grayscale, or solid black or white")
+        .help(L10n.help("What fills the \(channel.rawValue.lowercased()) channel: a layer or group read as grayscale, or solid black or white"))
     }
 
     private func sizeField(_ value: Int, set: @escaping (Int) -> Void) -> some View {

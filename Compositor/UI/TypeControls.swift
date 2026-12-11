@@ -37,7 +37,7 @@ struct TypeControls: View {
                         case .keep: session.keepFontPreview()
                         }
                     })
-                        .frame(width: 210).help("Font face, including bold and italic variants")
+                        .frame(width: 210).help(L10n.help("Font face, including bold and italic variants"))
                     HStack(spacing: 6) {
                         Text("Size").scrubbable(sensitivity: 1, value: value(\.fontSize), range: 1...2000, step: 1)
                         TextField("Size", value: number(\.fontSize), format: .number).frame(width: 52)
@@ -53,7 +53,7 @@ struct TypeControls: View {
                             let color = session.typeColor
                             ColorSwatch(color: Color(red: color.red, green: color.green, blue: color.blue))
                         }
-                        .buttonStyle(.plain).help("Text color").accessibilityLabel("Text color")
+                        .buttonStyle(.plain).help(L10n.help("Text color")).accessibilityLabel(L10n.ax("Text color"))
                     }
                     Divider().frame(height: 18)
                     HStack(spacing: 2) {
@@ -91,7 +91,7 @@ struct TypeControls: View {
                         .frame(width: 52)
                         .arrowSteps(value: { Double(session.currentTextStyle.lineHeight) },
                                     change: { stepped in session.changeTextStyle { $0.leading = CGFloat(max(0, stepped)) } })
-                        .help("Line height, baseline to baseline. Empty or 0 is Auto: 120% of the font size.")
+                        .help(L10n.help("Line height, baseline to baseline. Empty or 0 is Auto: 120% of the font size."))
                 }
             }.scrollIndicators(.never)
             if session.textDraft != nil {

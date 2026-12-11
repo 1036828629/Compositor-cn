@@ -71,13 +71,13 @@ struct GIFTimeline: View {
             .accessibilityLabel(isPlaying ? "Pause" : "Play")
 
             Menu { delayMenu } label: {
-                Text(timing.mode == .uniform ? "\(Int(delay.rounded())) ms" : originalDelays())
+                Text(L10n.ax(timing.mode == .uniform ? "\(Int(delay.rounded())) ms" : originalDelays()))
                     .monospacedDigit()
             }
             .menuStyle(.button).buttonStyle(.bordered).menuIndicator(.hidden).fixedSize()
             .disabled(!canEditTiming)
-            .help("How long each frame shows")
-            .accessibilityLabel("Frame delay")
+            .help(L10n.help("How long each frame shows"))
+            .accessibilityLabel(L10n.ax("Frame delay"))
             .accessibilityValue(timing.mode == .uniform ? "\(Int(delay.rounded())) ms" : originalDelays())
 
             AppSlider(value: Binding(get: { Double(frameNumber) }, set: { value in
@@ -85,11 +85,11 @@ struct GIFTimeline: View {
                 if frames.indices.contains(position) { requestFrame(frames[position].index) }
             }), in: 1...Double(max(1, frames.count)), step: 1)
             .disabled(frames.count < 2)
-            .accessibilityLabel("GIF frame")
+            .accessibilityLabel(L10n.ax("GIF frame"))
 
             Text(String(format: "%02d / %02d", frameNumber, frames.count))
                 .monospacedDigit()
-                .accessibilityLabel("Frame \(frameNumber) of \(frames.count)")
+                .accessibilityLabel(L10n.ax("Frame \(frameNumber) of \(frames.count)"))
         }
         .padding(.horizontal, 10)
         .frame(height: LayersFooter.height)
@@ -137,7 +137,7 @@ struct GIFTimeline: View {
             Button("Delete Frame") { Task { await onDeleteFrame(frame.index) } }.disabled(!canEditFrames || frames.count < 2)
         }
         .id(frame.index)
-        .accessibilityLabel("Frame \(number)")
+        .accessibilityLabel(L10n.ax("Frame \(number)"))
     }
 
     /// Every frame for the same time, from a fast 20 ms up to a second, or each for the GIF's own.

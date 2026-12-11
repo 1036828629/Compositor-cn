@@ -4,7 +4,7 @@ struct BrushControls: View {
     @Bindable var session: EditorSession
     var body: some View {
         HStack(spacing: 12) {
-            Text(session.tool == .spotHealing ? "Spot Healing" : session.tool == .cloneStamp ? "Clone Stamp" : session.tool == .blur ? "Smear" : session.brushMode == .erase ? "Eraser" : "Brush").font(ToolHeaderStyle.titleFont)
+            Text(L10n.ax(session.tool == .spotHealing ? "Spot Healing" : session.tool == .cloneStamp ? "Clone Stamp" : session.tool == .blur ? "Smear" : session.brushMode == .erase ? "Eraser" : "Brush")).font(ToolHeaderStyle.titleFont)
             ScrollView(.horizontal) {
                 HStack(spacing: 12) {
                     if session.tool == .brush {
@@ -12,7 +12,7 @@ struct BrushControls: View {
                                                  options: BrushToolMode.allCases) {
                             Text($0.rawValue)
                         }.fixedSize()
-                        .help("Paint with the foreground color (B), or erase pixels away (E)")
+                        .help(L10n.help("Paint with the foreground color (B), or erase pixels away (E)"))
                         // After Paint and Erase, which Tab switches: the tip serves both.
                         Picker("Brush", selection: $session.brushKind) {
                             ForEach(BrushKind.allCases, id: \.self) { kind in
@@ -20,14 +20,14 @@ struct BrushControls: View {
                             }
                         }
                         .labelsHidden().pickerStyle(.menu).fixedSize()
-                        .help("The Airbrush is soft, with Hardness to firm it up. The Pen lays smooth ink that tapers; the Pencil lays graphite that builds up on the paper’s grain")
+                        .help(L10n.help("The Airbrush is soft, with Hardness to firm it up. The Pen lays smooth ink that tapers; the Pencil lays graphite that builds up on the paper’s grain"))
                     }
                     if session.tool == .blur {
                         CompositorSegmentedPicker("Mode", selection: $session.blurMode,
                                                  options: BlurToolMode.allCases) {
                             Text($0.rawValue)
                         }.fixedSize()
-                        .help("Liquify pushes pixels · Blur softens · Smudge drags color along")
+                        .help(L10n.help("Liquify pushes pixels · Blur softens · Smudge drags color along"))
                     }
                     if session.tool == .spotHealing {
                         CompositorSegmentedPicker("Type", selection: $session.spotHealingMode,
@@ -38,12 +38,12 @@ struct BrushControls: View {
                     }
                     if session.tool == .cloneStamp {
                         Toggle("Aligned", isOn: $session.cloneSettings.aligned)
-                            .help("Keep the source moving with the brush between strokes; off starts every stroke at the source point")
+                            .help(L10n.help("Keep the source moving with the brush between strokes; off starts every stroke at the source point"))
                         CompositorSegmentedPicker("Sample", selection: $session.cloneSettings.sampleAllLayers,
                                                  options: [false, true]) {
                             $0 ? Text("All Layers") : Text("This Layer")
                         }.fixedSize()
-                        .help("Copy from the active layer only, or from every visible layer as shown")
+                        .help(L10n.help("Copy from the active layer only, or from every visible layer as shown"))
                     }
                     HStack(spacing: 6) {
                         Text("Size").scrubbable(sensitivity: 1.0, value: $session.brushSettings.diameter, range: 1...2000)
@@ -62,8 +62,8 @@ struct BrushControls: View {
                     if session.tool == .brush, session.brushKind == .airbrush, PenInput.shared.seen {
                         Toggle(isOn: $session.brushSettings.pressureSize) { Image(systemName: "pencil.tip.crop.circle") }
                             .toggleStyle(PenPressureToggleStyle())
-                            .help("Pen pressure sets the size: a light touch paints a thinner line")
-                            .accessibilityLabel("Pressure for size")
+                            .help(L10n.help("Pen pressure sets the size: a light touch paints a thinner line"))
+                            .accessibilityLabel(L10n.ax("Pressure for size"))
                     }
                     // A pencil is always hard, so Hardness has nothing to do with Anti-alias off. The Pen and Pencil
                     // have edges of their own.
@@ -81,7 +81,7 @@ struct BrushControls: View {
                         }
                         .disabled(session.tool == .brush && !session.brushSettings.antialiased)
                     }
-                    Text(session.tool == .blur ? "Strength" : "Opacity")
+                    Text(L10n.ax(session.tool == .blur ? "Strength" : "Opacity"))
                         .scrubbable(sensitivity: 0.01, value: $session.brushSettings.opacity, range: 0.01...1)
                     AppSlider(value: $session.brushSettings.opacity, in: 0.01...1).frame(width: 100)
                     TextField("Opacity", value: Binding<Double>(get: { Double(session.brushSettings.opacity * 100) },
@@ -90,13 +90,13 @@ struct BrushControls: View {
                     .frame(width: 42).textFieldStyle(.roundedBorder)
                     .arrowSteps(value: { Double(session.brushSettings.opacity * 100) },
                                 change: { session.brushSettings.opacity = CGFloat(min(100, max(1, $0)) / 100) })
-                    .help("Press 1–9 for 10–90%, 0 for 100%")
+                    .help(L10n.help("Press 1–9 for 10–90%, 0 for 100%"))
                     .unitSuffix("%")
                     if session.tool == .brush, session.brushKind == .airbrush, PenInput.shared.seen {
                         Toggle(isOn: $session.brushSettings.pressureOpacity) { Image(systemName: "pencil.tip.crop.circle") }
                             .toggleStyle(PenPressureToggleStyle())
-                            .help("Pen pressure sets the opacity: a light touch paints fainter, up to the brush’s Opacity")
-                            .accessibilityLabel("Pressure for opacity")
+                            .help(L10n.help("Pen pressure sets the opacity: a light touch paints fainter, up to the brush’s Opacity"))
+                            .accessibilityLabel(L10n.ax("Pressure for opacity"))
                     }
                     // Blur softens by a radius of its own, apart from how strongly it lays the softening down.
                     if session.tool == .blur, session.blurMode == .blur {
@@ -110,7 +110,7 @@ struct BrushControls: View {
                         .frame(width: 42).textFieldStyle(.roundedBorder)
                         .arrowSteps(value: { Double(session.brushSettings.blurRadius) },
                                     change: { session.brushSettings.blurRadius = CGFloat(min(50, max(0.5, $0))) })
-                        .help("How far the blur softens, in pixels")
+                        .help(L10n.help("How far the blur softens, in pixels"))
                     }
                     // Paint and Erase only: healing, cloning and smearing have their own feel.
                     if session.tool == .brush {
@@ -123,11 +123,11 @@ struct BrushControls: View {
                         .frame(width: 42).textFieldStyle(.roundedBorder)
                         .arrowSteps(value: { Double(session.brushSettings.smoothing) },
                                     change: { session.brushSettings.smoothing = CGFloat(min(100, max(0, $0))) })
-                        .help("The brush trails the pointer on a string this long, so a shaky hand still draws a smooth line")
+                        .help(L10n.help("The brush trails the pointer on a string this long, so a shaky hand still draws a smooth line"))
                     }
                     if session.tool == .brush, session.brushKind == .airbrush {
                         Toggle("Anti-alias", isOn: $session.brushSettings.antialiased)
-                            .help("Smooth edges; turn off for hard pixel edges, like a pencil")
+                            .help(L10n.help("Smooth edges; turn off for hard pixel edges, like a pencil"))
                     }
                     if session.isMaskSelected {
                         Picker("Paint", selection: $session.maskPaintWhite) {

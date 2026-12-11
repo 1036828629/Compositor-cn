@@ -5,7 +5,7 @@ struct LassoControls: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Text(session.tool == .marquee ? "Marquee" : session.tool == .wand ? "Magic" : "Lasso").font(ToolHeaderStyle.titleFont)
+            Text(L10n.ax(session.tool == .marquee ? "Marquee" : session.tool == .wand ? "Magic" : "Lasso")).font(ToolHeaderStyle.titleFont)
             ScrollView(.horizontal) {
                 HStack(spacing: 12) {
                     if session.tool == .marquee {
@@ -16,7 +16,7 @@ struct LassoControls: View {
                                                  options: LassoKind.marqueeChoices) {
                             Text($0.rawValue)
                         }.fixedSize()
-                        .help("Press M to switch between Rectangle and Ellipse")
+                        .help(L10n.help("Press M to switch between Rectangle and Ellipse"))
                     }
                     if session.tool == .wand {
                         CompositorSegmentedPicker("Mode", selection: Binding(get: { session.wandMode }, set: { mode in
@@ -26,7 +26,7 @@ struct LassoControls: View {
                                                  options: WandMode.allCases) {
                             Text($0.rawValue)
                         }.fixedSize()
-                        .help("Press Tab to switch between Wand and Object")
+                        .help(L10n.help("Press Tab to switch between Wand and Object"))
                     }
                     if session.tool == .lasso {
                         CompositorSegmentedPicker("Lasso", selection: Binding(get: { session.lassoKind }, set: { kind in
@@ -36,7 +36,7 @@ struct LassoControls: View {
                                                  options: LassoKind.lassoChoices) {
                             Text($0.rawValue)
                         }.fixedSize()
-                        .help("Press L to switch between Freehand and Polygonal")
+                        .help(L10n.help("Press L to switch between Freehand and Polygonal"))
                     }
                     // Shows held Shift/Option (or an outline's mode) live; clicking sets the choice.
                     CompositorSegmentedPicker("Mode", selection: Binding(get: { session.displayedSelectionMode },
@@ -44,7 +44,7 @@ struct LassoControls: View {
                                              options: SelectionMode.allCases) {
                         Text($0.rawValue)
                     }.fixedSize()
-                                                      .help("Hold Shift to add or Option to subtract for one outline")
+                                                      .help(L10n.help("Hold Shift to add or Option to subtract for one outline"))
                     if session.tool == .wand, session.wandMode == .wand { wandControls }
                     if session.tool == .wand, session.wandMode == .object { objectSelectionControls }
                     // Rectangles snap to whole pixels, so smoothing doesn't apply (as in Photoshop); ellipses curve.
@@ -79,19 +79,19 @@ struct LassoControls: View {
                     .arrowSteps(value: { Double(session.wandSettings.tolerance) },
                                 change: { session.wandSettings.tolerance = Int(min(255, max(0, $0.rounded()))) })
             }
-            .help("How far each color channel (0–255) can differ from the clicked color and still be selected")
+            .help(L10n.help("How far each color channel (0–255) can differ from the clicked color and still be selected"))
             Picker("Sample Size", selection: $session.wandSettings.sampleSize) {
                 ForEach(WandSampleSize.allCases, id: \.self) { Text($0.title).tag($0) }
             }
             .labelsHidden().fixedSize()
-            .help("Match the clicked pixel, or the average of the pixels around it")
+            .help(L10n.help("Match the clicked pixel, or the average of the pixels around it"))
             CompositorSegmentedPicker("Sample", selection: $session.wandSettings.sampleAllLayers,
                                      options: [false, true]) {
                 $0 ? Text("All Layers") : Text("This Layer")
             }.fixedSize()
-            .help("Read colors from the active layer only, or from every visible layer as shown")
+            .help(L10n.help("Read colors from the active layer only, or from every visible layer as shown"))
             Toggle("Contiguous", isOn: $session.wandSettings.contiguous)
-                .help("Select only similar pixels connected to the one you click; off selects them everywhere")
+                .help(L10n.help("Select only similar pixels connected to the one you click; off selects them everywhere"))
         }
     }
 
@@ -101,7 +101,7 @@ struct LassoControls: View {
                                      options: [false, true]) {
                 $0 ? Text("All Layers") : Text("This Layer")
             }.fixedSize()
-            .help("Analyze the active layer only, or every visible layer as shown")
+            .help(L10n.help("Analyze the active layer only, or every visible layer as shown"))
             HStack(spacing: 6) {
                 Text("Edge").scrubbable(sensitivity: 1, value: $session.objectSelectionSettings.edgeOffset, range: -10...10)
                 TextField("Edge", value: Binding(get: { session.objectSelectionSettings.edgeOffset },
@@ -114,7 +114,7 @@ struct LassoControls: View {
             // The bar squeezes text before controls, so without this the label collapses to
             // nothing the moment a selection adds its own buttons, leaving an unlabelled number box.
             .fixedSize()
-            .help("Positive values tighten the detected mask inward; negative values expand it outward")
+            .help(L10n.help("Positive values tighten the detected mask inward; negative values expand it outward"))
         }
     }
 
@@ -136,11 +136,11 @@ struct LassoControls: View {
                         SelectionModifyIcon(operation: operation).frame(width: 14, height: 14)
                     }
                     .accessibilityLabel(operation.rawValue)
-                    .help("\(operation.rawValue) the selection by this many pixels")
+                    .help(L10n.help("\(operation.rawValue) the selection by this many pixels"))
                 }
             }
         }
-        .help("How many pixels to expand, contract or feather the selection by")
+        .help(L10n.help("How many pixels to expand, contract or feather the selection by"))
         .disabled(!session.canModifySelection)
     }
 }

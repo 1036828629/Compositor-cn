@@ -56,8 +56,8 @@ struct ColorPaletteControls: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(!session.canEditPalette)
-                .help("Reset colors to black and white (D)")
-                .accessibilityLabel("Reset colors")
+                .help(L10n.help("Reset colors to black and white (D)"))
+                .accessibilityLabel(L10n.ax("Reset colors"))
                 Button { session.swapPaletteColors() } label: {
                     Image(systemName: "arrow.left.arrow.right")
                         .font(.system(size: 10, weight: .regular))
@@ -67,15 +67,15 @@ struct ColorPaletteControls: View {
                 .buttonStyle(.plain)
                 .foregroundStyle(.secondary)
                 .disabled(!session.canEditPalette)
-                .help("Swap foreground and background (X)")
-                .accessibilityLabel("Swap colors")
+                .help(L10n.help("Swap foreground and background (X)"))
+                .accessibilityLabel(L10n.ax("Swap colors"))
             }
         }
         // While a picker is open the swatches can be sampled into it, even where the palette itself can't change.
         .disabled(!session.canEditPalette && session.colorPicker == nil)
         .popover(isPresented: Binding(get: { choosingMaskBackground != nil }, set: { if !$0 { choosingMaskBackground = nil } })) {
             VStack(alignment: .leading, spacing: 12) {
-                Text(choosingMaskBackground == true ? "Mask background" : "Mask foreground").font(.headline)
+                Text(L10n.ax(choosingMaskBackground == true ? "Mask background" : "Mask foreground")).font(.headline)
                 HStack {
                     Button("Black · Hide") { chooseMask(.black) }
                     Button("White · Reveal") { chooseMask(.white) }

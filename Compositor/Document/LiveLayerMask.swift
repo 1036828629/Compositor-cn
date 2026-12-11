@@ -107,7 +107,7 @@ extension EditorSession {
         guard !targets.isEmpty else { return false }
         let alert = NSAlert()
         alert.messageText = ids.count == 1 ? "This layer supplies a live mask" : "These layers supply live masks"
-        alert.informativeText = "Bake keeps the current masked appearance in the dependent layers’ pixels. Remove Links reveals their pixels. You can undo either choice."
+        alert.informativeText = L10n.msg("Bake keeps the current masked appearance in the dependent layers’ pixels. Remove Links reveals their pixels. You can undo either choice.")
         alert.addButton(withTitle: "Bake and Delete")
         alert.addButton(withTitle: "Cancel")
         alert.addButton(withTitle: "Remove Links and Delete")
@@ -247,7 +247,7 @@ extension EditorSession {
         let layers = document?.layers.filter { targets.contains($0.id) } ?? []
         return !layers.isEmpty && layers.allSatisfy { $0.maskSourceID != nil }
     }
-    var selectedClippingTitle: String { releasesSelectedClipping ? "Release Clipping Mask" : "Create Clipping Mask" }
+    var selectedClippingTitle: LocalizedStringKey { releasesSelectedClipping ? "Release Clipping Mask" : "Create Clipping Mask" }
     var canToggleSelectedClipping: Bool {
         guard canEditLayers else { return false }
         return releasesSelectedClipping || clippedSelection() != nil

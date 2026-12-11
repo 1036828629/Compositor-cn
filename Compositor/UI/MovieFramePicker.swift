@@ -87,7 +87,7 @@ struct MovieTimeline: View {
                 dragging = editing
                 if !editing { seek(requested ?? link.seconds) }
             })
-            .accessibilityLabel("Movie playhead")
+            .accessibilityLabel(L10n.ax("Movie playhead"))
             Text(Duration.seconds(requested ?? link.seconds).formatted(.time(pattern: .minuteSecond(padMinuteToLength: 1, fractionalSecondsLength: 2))))
                 .monospacedDigit()
         }

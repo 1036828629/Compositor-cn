@@ -37,7 +37,7 @@ struct FilterSheet: View {
                 control("Blues", \.blackWhite.blues, range: BlackWhiteSettings.range, unit: "%", decimals: 0, logarithmic: false, track: .luminance(240))
                 control("Magentas", \.blackWhite.magentas, range: BlackWhiteSettings.range, unit: "%", decimals: 0, logarithmic: false, track: .luminance(300))
                 Toggle("Tint", isOn: flag(\.blackWhite.tint))
-                    .help("Color the result while keeping its tones, for a sepia or a cyanotype")
+                    .help(L10n.help("Color the result while keeping its tones, for a sepia or a cyanotype"))
                 if settings.blackWhite.tint {
                     control("Hue", \.blackWhite.tintHue, range: 0...360, unit: "°", decimals: 0, logarithmic: false, track: .plain)
                     control("Saturation", \.blackWhite.tintSaturation, range: 0...100, unit: "%", decimals: 0, logarithmic: false,
@@ -60,7 +60,7 @@ struct FilterSheet: View {
                 control("Magenta / Green", \.colorBalance.highlightMagentaGreen, range: ColorBalanceSettings.range, unit: "", decimals: 0, logarithmic: false, track: Self.magentaGreenTrack)
                 control("Yellow / Blue", \.colorBalance.highlightYellowBlue, range: ColorBalanceSettings.range, unit: "", decimals: 0, logarithmic: false, track: Self.yellowBlueTrack)
                 Toggle("Preserve Luminosity", isOn: flag(\.colorBalance.preserveLuminosity))
-                    .help("Put each pixel's brightness back afterwards, so only the color moves")
+                    .help(L10n.help("Put each pixel's brightness back afterwards, so only the color moves"))
             case .grain:
                 control("Amount", \.grain.amount, range: GrainSettings.amountRange, unit: "", decimals: 0, logarithmic: false)
                 control("Size", \.grain.size, range: GrainSettings.sizeRange, unit: "px", decimals: 1, logarithmic: true)
@@ -73,14 +73,14 @@ struct FilterSheet: View {
                                          options: BackgroundQuality.allCases) {
                     Text($0.rawValue)
                 }
-                .help("Basic is quick; Advanced refines the mask against the layer's own detail, for hair and fur")
+                .help(L10n.help("Basic is quick; Advanced refines the mask against the layer's own detail, for hair and fur"))
                 if settings.backgroundQuality == .advanced {
                     control("Refine", \.refineEdges, range: 0...40, unit: "px", decimals: 0, logarithmic: false)
-                        .help("Pull the mask onto the image's own edges, which recovers hair and fur")
+                        .help(L10n.help("Pull the mask onto the image's own edges, which recovers hair and fur"))
                     control("Contrast", \.matteContrast, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-                        .help("Clear the haze that leaves background showing through thin areas")
+                        .help(L10n.help("Clear the haze that leaves background showing through thin areas"))
                     control("Shift Edge", \.shiftEdge, range: -10...10, unit: "px", decimals: 0, logarithmic: false)
-                        .help("Shrink the mask to drop the rim of background color around the subject, or grow it")
+                        .help(L10n.help("Shrink the mask to drop the rim of background color around the subject, or grow it"))
                 }
             case .contentAwareFill:
                 Text("Fill the selection using surrounding pixels from this layer.")
@@ -88,7 +88,7 @@ struct FilterSheet: View {
             case .gaussianBlur:
                 control("Radius", \.radius, range: 0.1...250, unit: "px", decimals: 1, logarithmic: true)
                 Toggle("Preserve Transparency", isOn: flag(\.preserveTransparency))
-                    .help("Blur only the colors, keeping the layer's outline and transparency as they are")
+                    .help(L10n.help("Blur only the colors, keeping the layer's outline and transparency as they are"))
             case .progressiveBlur:
                 Text("Click and drag two points on canvas")
                     .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
@@ -98,14 +98,14 @@ struct FilterSheet: View {
                                              options: [false, true]) {
                         $0 ? Text("Radial") : Text("Linear")
                     }.fixedSize()
-                    .help("Linear blurs along the line; Radial keeps the start sharp and blurs outwards")
+                    .help(L10n.help("Linear blurs along the line; Radial keeps the start sharp and blurs outwards"))
                 }
                 control("From", \.progressiveFrom, range: 0...250, unit: "px", decimals: 1, logarithmic: false)
-                    .help("The blur where the line starts")
+                    .help(L10n.help("The blur where the line starts"))
                 control("To", \.progressiveTo, range: 0...250, unit: "px", decimals: 1, logarithmic: false)
-                    .help("The blur where the line ends, and past it")
+                    .help(L10n.help("The blur where the line ends, and past it"))
                 Toggle("Invert", isOn: flag(\.progressiveInverted))
-                    .help("Swap From and To: blur the start and sharpen toward the end")
+                    .help(L10n.help("Swap From and To: blur the start and sharpen toward the end"))
             case .rgbSplit:
                 HStack(spacing: 10) {
                     Text("Shape")
@@ -113,19 +113,19 @@ struct FilterSheet: View {
                                              options: [false, true]) {
                         $0 ? Text("Radial") : Text("Linear")
                     }.fixedSize()
-                    .help("Linear splits along one direction; Radial splits outwards from a center, sharp there")
+                    .help(L10n.help("Linear splits along one direction; Radial splits outwards from a center, sharp there"))
                 }
                 if settings.rgbSplitRadial {
                     Text("Click or drag on the canvas to move the center")
                         .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
                 control("Distance", \.rgbSplitDistance, range: 0...200, unit: "px", decimals: 0, logarithmic: false)
-                    .help("How far the colors spread apart, red one way and blue the other")
+                    .help(L10n.help("How far the colors spread apart, red one way and blue the other"))
                 control("Blur", \.rgbSplitBlur, range: 0...400, unit: "px", decimals: 0, logarithmic: false)
-                    .help("Smear the split into streaks along its direction")
+                    .help(L10n.help("Smear the split into streaks along its direction"))
                 if !settings.rgbSplitRadial {
                     control("Angle", \.rgbSplitAngle, range: -180...180, unit: "°", decimals: 0, logarithmic: false)
-                        .help("Which way the colors spread")
+                        .help(L10n.help("Which way the colors spread"))
                 }
             case .lensEffects:
                 lensEffectsControls
@@ -159,27 +159,27 @@ struct FilterSheet: View {
                                                  green: settings.vignetteColor.green, blue: settings.vignetteColor.blue))
                     }
                     .buttonStyle(.plain)
-                    .help("Choose the vignette color")
+                    .help(L10n.help("Choose the vignette color"))
                 }
                 control("Amount", \.vignetteAmount, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-                    .help("Blend the chosen color into the edges while keeping the center unchanged")
+                    .help(L10n.help("Blend the chosen color into the edges while keeping the center unchanged"))
                 control("Midpoint", \.vignetteMidpoint, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
                 control("Roundness", \.vignetteRoundness, range: -100...100, unit: "", decimals: 0, logarithmic: false)
                 control("Feather", \.vignetteFeather, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
                 control("Highlights", \.vignetteHighlights, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-                    .help("Protect bright areas near the edge")
+                    .help(L10n.help("Protect bright areas near the edge"))
             case .sharpen:
                 control("Amount", \.sharpenAmount, range: 0...300, unit: "%", decimals: 0, logarithmic: false)
-                    .help("How strongly edges and fine detail are brought out")
+                    .help(L10n.help("How strongly edges and fine detail are brought out"))
                 control("Radius", \.sharpenRadius, range: 0.1...20, unit: "px", decimals: 1, logarithmic: true)
-                    .help("How fine the detail it sharpens: small for crisp texture, larger for a punchier look")
+                    .help(L10n.help("How fine the detail it sharpens: small for crisp texture, larger for a punchier look"))
             case .reduceNoise:
                 control("Strength", \.reduceNoiseLuminance, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-                    .help("How much grain is smoothed from the picture's brightness")
+                    .help(L10n.help("How much grain is smoothed from the picture's brightness"))
                 control("Preserve Details", \.reduceNoiseDetail, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-                    .help("How much fine texture and edges are kept while the grain is smoothed")
+                    .help(L10n.help("How much fine texture and edges are kept while the grain is smoothed"))
                 control("Color Noise", \.reduceNoiseColor, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-                    .help("How much colored speckle is smoothed into the colors around it")
+                    .help(L10n.help("How much colored speckle is smoothed into the colors around it"))
             case .bloomGlow:
                 control("Amount", \.bloomAmount, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
                 control("Radius", \.bloomRadius, range: 1...150, unit: "px", decimals: 0, logarithmic: true)
@@ -196,8 +196,8 @@ struct FilterSheet: View {
             }
             // Not for an adjustment layer: its eye in the layers panel shows the picture without it.
             if session.adjustmentOriginal == nil {
-                Toggle("Preview", isOn: Binding(get: { edit?.preview ?? true },
-                                                set: { session.updateFilter(settings, preview: $0) }))
+                Toggle(L10n.ax("Preview", isOn: Binding(get: { edit?.preview ?? true },
+                                                set: { session.updateFilter(settings, preview: $0) })))
             }
             if let error = edit?.previewError {
                 Text(error).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
@@ -215,7 +215,7 @@ struct FilterSheet: View {
                         session.cancelFilter()
                         session.splitChannels()
                     }
-                    .help("Split the layer's original channels into four grayscale layers, Red, Green, Blue and Alpha, for Export As › Channel Pack. Color under fully transparent pixels can't be recovered")
+                    .help(L10n.help("Split the layer's original channels into four grayscale layers, Red, Green, Blue and Alpha, for Export As › Channel Pack. Color under fully transparent pixels can't be recovered"))
                 }
                 Spacer()
                 // While the preview is being worked out (Remove Background's mask, Content-Aware Fill) OK waits, so
@@ -224,7 +224,7 @@ struct FilterSheet: View {
                 // make the panel flicker as it grows and shrinks.
                 if edit?.committing == true || (edit?.preparing == true && edit?.kind.isAutomatic == true) {
                     ProgressView().controlSize(.small)
-                    Text(edit?.committing == true ? "Applying…" : "Working…")
+                    Text(L10n.ax(edit?.committing == true ? "Applying…" : "Working…"))
                         .font(.callout).foregroundStyle(.secondary)
                 } else if edit?.kind == .volumetricLight, session.preparingDepth {
                     // The first time only: the depth model is downloading (about 2.6 MB).
@@ -238,7 +238,7 @@ struct FilterSheet: View {
                 }
                 if edit?.kind == .volumetricLight {
                     Button("Extract Depth") { Task { await session.extractDepth() } }
-                        .help("Close the filter and add the depth the haze goes by as a new layer: white is near, black is far")
+                        .help(L10n.help("Close the filter and add the depth the haze goes by as a new layer: white is near, black is far"))
                         .disabled(volumetricWaiting)
                 }
                 Button("OK") { Task { await session.commitFilter() } }
@@ -274,11 +274,11 @@ struct FilterSheet: View {
         }
         if dither.style.usesPixelSize {
         control("Pixel Size", \.dither.pixelSize, range: DitherSettings.pixelSizeRange, unit: "px", decimals: 0, logarithmic: false)
-            .help("Make each dithered pixel this many pixels across, for a chunky old-screen look")
+            .help(L10n.help("Make each dithered pixel this many pixels across, for a chunky old-screen look"))
         }
         if dither.style == .ascii {
             control("Text Size", \.dither.textSize, range: DitherSettings.textSizeRange, unit: "px", decimals: 0, logarithmic: false)
-                .help("The height of each line of characters")
+                .help(L10n.help("The height of each line of characters"))
         }
         if dither.style.isHalftone {
             control("Cell Size", \.dither.cellSize, range: DitherSettings.cellSizeRange, unit: "px", decimals: 0, logarithmic: false)
@@ -292,18 +292,18 @@ struct FilterSheet: View {
                 TextField("Characters", text: Binding(get: { dither.characters }, set: { new in update { $0.dither.characters = new } }))
                     .textFieldStyle(.roundedBorder).font(.body.monospaced())
             }
-            .help("The characters to draw with, in any order: each spot gets the one whose ink best matches its tone")
+            .help(L10n.help("The characters to draw with, in any order: each spot gets the one whose ink best matches its tone"))
         }
         if dither.style.hasTones {
             control("Tones", \.dither.levels, range: DitherSettings.levelsRange, unit: "", decimals: 0, logarithmic: false)
-                .help("Tones per channel: 2 is pure black and white")
+                .help(L10n.help("Tones per channel: 2 is pure black and white"))
         }
         if dither.style.diffuses {
             control("Diffusion", \.dither.diffusion, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-                .help("How much of each pixel's error spreads to its neighbors. Less gives flatter areas")
+                .help(L10n.help("How much of each pixel's error spreads to its neighbors. Less gives flatter areas"))
         }
         control("Density", \.dither.density, range: -100...100, unit: "", decimals: 0, logarithmic: false)
-            .help("More ink (darker) or less before dithering")
+            .help(L10n.help("More ink (darker) or less before dithering"))
         control("Contrast", \.dither.contrast, range: -100...100, unit: "", decimals: 0, logarithmic: false)
         // A menu, like Style: the three choices as segments are wider than the panel, which then flips between
         // squeezing the row and wrapping it, resizing itself at every slider step.
@@ -325,39 +325,39 @@ struct FilterSheet: View {
                 ForEach(DitherPixelShape.allCases, id: \.self) { Text($0.rawValue).tag($0) }
             }
             .fixedSize()
-            .help("Draw each chunky pixel as a solid square, or as a round dot like a dot-matrix screen")
+            .help(L10n.help("Draw each chunky pixel as a solid square, or as a round dot like a dot-matrix screen"))
         }
         if dither.style.drawsMarks {
             Toggle("Light on Dark", isOn: flag(\.dither.lightOnDark))
-                .help("Draw the marks for the light tones on the dark color, like a glowing screen")
+                .help(L10n.help("Draw the marks for the light tones on the dark color, like a glowing screen"))
         }
     }
 
     @ViewBuilder private var scanlinesControls: some View {
         let lines = settings.scanlines
         control("Line Spacing", \.scanlines.lineSpacing, range: ScanlinesSettings.lineSpacingRange, unit: "px", decimals: 0, logarithmic: false)
-            .help("How far apart the screen's lines are")
+            .help(L10n.help("How far apart the screen's lines are"))
         control("Thickness", \.scanlines.thickness, range: 5...100, unit: "%", decimals: 0, logarithmic: false)
-            .help("How much of the gap a bright line fills; dimmer parts draw it thinner")
+            .help(L10n.help("How much of the gap a bright line fills; dimmer parts draw it thinner"))
         control("Glow", \.scanlines.glow, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-            .help("Light blooming around the lines, like a CRT's phosphors")
+            .help(L10n.help("Light blooming around the lines, like a CRT's phosphors"))
         control("Dots", \.scanlines.dots, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-            .help("Break the lines into beads where the picture is darker than this, blending into solid lines where it's brighter")
+            .help(L10n.help("Break the lines into beads where the picture is darker than this, blending into solid lines where it's brighter"))
         control("Displace", \.scanlines.displace, range: ScanlinesSettings.displaceRange, unit: "px", decimals: 0, logarithmic: false)
-            .help("Lift the lines where the picture is bright, or lower them when negative, so they swell into its shapes")
+            .help(L10n.help("Lift the lines where the picture is bright, or lower them when negative, so they swell into its shapes"))
         control("Smoothness", \.scanlines.smoothness, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-            .help("How far the brightness is smoothed before it displaces the lines, from sharp ridges to rounded hills")
+            .help(L10n.help("How far the brightness is smoothed before it displaces the lines, from sharp ridges to rounded hills"))
         control("Threshold", \.scanlines.threshold, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-            .help("Draw no line where the picture is darker than this, leaving the screen dark")
+            .help(L10n.help("Draw no line where the picture is darker than this, leaving the screen dark"))
         control("Wobble", \.scanlines.wobble, range: ScanlinesSettings.wobbleRange, unit: "px", decimals: 0, logarithmic: false)
-            .help("Make the lines waver sideways down the screen, like a CRT losing sync")
+            .help(L10n.help("Make the lines waver sideways down the screen, like a CRT losing sync"))
         control("Color Split", \.scanlines.split, range: ScanlinesSettings.splitRange, unit: "px", decimals: 0, logarithmic: false)
-            .help("Move the red and blue apart, for colored fringes on the lines")
+            .help(L10n.help("Move the red and blue apart, for colored fringes on the lines"))
         control("Density", \.scanlines.density, range: -100...100, unit: "", decimals: 0, logarithmic: false)
-            .help("Darker or lighter before the lines are drawn")
+            .help(L10n.help("Darker or lighter before the lines are drawn"))
         control("Contrast", \.scanlines.contrast, range: -100...100, unit: "", decimals: 0, logarithmic: false)
         control("Black Level", \.scanlines.blackLevel, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-            .help("How bright the lines are where the picture is black, so they show even over black")
+            .help(L10n.help("How bright the lines are where the picture is black, so they show even over black"))
         Picker("Colors", selection: Binding(get: { lines.colors }, set: { new in update { $0.scanlines.colors = new } })) {
             ForEach(DitherColors.allCases, id: \.self) { Text($0.rawValue).tag($0) }
         }
@@ -400,30 +400,30 @@ struct FilterSheet: View {
                 ColorSwatch(color: Color(.sRGB, red: color.red, green: color.green, blue: color.blue))
             }
             .buttonStyle(.plain)
-            .help("Choose the light's color")
+            .help(L10n.help("Choose the light's color"))
         }
         control("Haze", \.volumetric.haze, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-            .help("How thick the air is: haze lit by the light, thinner in front of the subject")
+            .help(L10n.help("How thick the air is: haze lit by the light, thinner in front of the subject"))
         control("Distance", \.volumetric.distance, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-            .help("How far into the scene the haze begins: low reaches up to the camera, high leaves all but the farthest parts clear")
+            .help(L10n.help("How far into the scene the haze begins: low reaches up to the camera, high leaves all but the farthest parts clear"))
         control("Depth Contrast", \.volumetric.depthContrast, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-            .help("Spread out depths bunched together, such as a distant city, so the haze builds through them in steps; 0 keeps the depth as the model sees it")
+            .help(L10n.help("Spread out depths bunched together, such as a distant city, so the haze builds through them in steps; 0 keeps the depth as the model sees it"))
         control("Size", \.volumetric.size, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-            .help("How big the light is")
+            .help(L10n.help("How big the light is"))
         control("Intensity", \.volumetric.intensity, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-            .help("How bright the beams are")
+            .help(L10n.help("How bright the beams are"))
         control("Length", \.volumetric.length, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-            .help("How far from the light the beams reach")
+            .help(L10n.help("How far from the light the beams reach"))
         control("Shafts", \.volumetric.shafts, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-            .help("How much the beams break up into separate shafts")
+            .help(L10n.help("How much the beams break up into separate shafts"))
         Toggle("Keep Subject Clear", isOn: flag(\.volumetric.keepsSubjectClear))
-            .help("Keep the subject clear of the haze; off, it's hazed by its own distance, so a figure far off is misted")
+            .help(L10n.help("Keep the subject clear of the haze; off, it's hazed by its own distance, so a figure far off is misted"))
     }
 
     @ViewBuilder private var rimLightControls: some View {
         let rim = settings.rimLight
         control("Glow", \.rimLight.glow, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-            .help("Let the lights glow in the air around the subject, blending them into the background")
+            .help(L10n.help("Let the lights glow in the air around the subject, blending them into the background"))
         ForEach(Array(rim.lights.enumerated()), id: \.element.id) { index, light in
             Divider()
             HStack(spacing: 8) {
@@ -434,7 +434,7 @@ struct FilterSheet: View {
                     ColorSwatch(color: Color(.sRGB, red: color.red, green: color.green, blue: color.blue))
                 }
                 .buttonStyle(.plain)
-                .help("Choose this light's color")
+                .help(L10n.help("Choose this light's color"))
                 if rim.lights.count > 1 {
                     Button {
                         // A color still being picked belongs to the lights as they were numbered.
@@ -442,23 +442,23 @@ struct FilterSheet: View {
                         update { $0.rimLight.lights.removeAll { $0.id == light.id } }
                     } label: { Image(systemName: "minus.circle") }
                     .buttonStyle(.borderless)
-                    .help("Remove this light")
+                    .help(L10n.help("Remove this light"))
                 }
             }
             control("Angle", \.rimLight[light: light.id].angle, range: -180...180, unit: "°", decimals: 0, logarithmic: false)
-                .help("Where the light comes from, behind the subject: 0° from the right, 90° from above")
+                .help(L10n.help("Where the light comes from, behind the subject: 0° from the right, 90° from above"))
             control("Strength", \.rimLight[light: light.id].strength, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
             control("Width", \.rimLight[light: light.id].width, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-                .help("How far the light wraps around the subject's edges")
+                .help(L10n.help("How far the light wraps around the subject's edges"))
             control("Choke", \.rimLight[light: light.id].choke, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-                .help("How the light ends on the inside: low feathers it off softly from the edge, high holds it bright and ends it crisply")
+                .help(L10n.help("How the light ends on the inside: low feathers it off softly from the edge, high holds it bright and ends it crisply"))
         }
         if rim.lights.count < RimLightSettings.maximumLights {
             Button("Add Light") {
                 if case .rimLight = session.colorPicker?.target { session.closeColorPicker(commit: true) }
                 update { $0.rimLight.lights.append($0.rimLight.nextLight) }
             }
-            .help("Light the subject from another side as well")
+            .help(L10n.help("Light the subject from another side as well"))
         }
     }
 
@@ -474,17 +474,17 @@ struct FilterSheet: View {
         case .anamorphicFlare:
             control("Amount", \.lens.flareAmount, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
             control("Length", \.lens.flareLength, range: 1...100, unit: "%", decimals: 0, logarithmic: false)
-                .help("How far the streaks reach across the picture")
+                .help(L10n.help("How far the streaks reach across the picture"))
             control("Threshold", \.lens.threshold, range: 50...100, unit: "%", decimals: 0, logarithmic: false)
-                .help("How bright a light has to be to flare; near 100, only the biggest, brightest spots")
+                .help(L10n.help("How bright a light has to be to flare; near 100, only the biggest, brightest spots"))
             control("Blue", \.lens.flareBlue, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-                .help("How far the lens's coatings turn each streak blue along its length; none keeps the light's own color")
+                .help(L10n.help("How far the lens's coatings turn each streak blue along its length; none keeps the light's own color"))
         case .starburst:
             control("Amount", \.lens.starAmount, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
             control("Length", \.lens.starLength, range: 2...40, unit: "%", decimals: 0, logarithmic: false)
-                .help("How far the spikes reach")
+                .help(L10n.help("How far the spikes reach"))
             control("Threshold", \.lens.threshold, range: 50...100, unit: "%", decimals: 0, logarithmic: false)
-                .help("How bright a light has to be to sparkle; near 100, only the biggest, brightest spots")
+                .help(L10n.help("How bright a light has to be to sparkle; near 100, only the biggest, brightest spots"))
             control("Angle", \.lens.starAngle, range: -180...180, unit: "°", decimals: 0, logarithmic: false)
             HStack(spacing: 10) {
                 Text("Points")
@@ -492,47 +492,47 @@ struct FilterSheet: View {
                                          options: LensEffectSettings.starPointChoices) {
                     Text("\($0)")
                 }.fixedSize()
-                .help("How many spikes each light has, as the lens's aperture blades make them")
+                .help(L10n.help("How many spikes each light has, as the lens's aperture blades make them"))
             }
         case .mist:
             control("Strength", \.lens.mistStrength, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-                .help("How much light scatters: a soft halo around bright areas, and gently lifted shadows")
+                .help(L10n.help("How much light scatters: a soft halo around bright areas, and gently lifted shadows"))
             control("Size", \.lens.mistSize, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-                .help("How far the light spreads")
+                .help(L10n.help("How far the light spreads"))
         case .prism:
             control("Amount", \.lens.prismAmount, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
             control("Copies", \.lens.prismCopies, range: 1...8, unit: "", decimals: 0, logarithmic: false)
-                .help("How many times the picture echoes, each fainter")
+                .help(L10n.help("How many times the picture echoes, each fainter"))
             control("Offset", \.lens.prismOffset, range: 0...50, unit: "%", decimals: 0, logarithmic: false)
-                .help("How far apart the copies are")
+                .help(L10n.help("How far apart the copies are"))
             control("Angle", \.lens.prismAngle, range: -180...180, unit: "°", decimals: 0, logarithmic: false)
-                .help("Which way the copies step")
+                .help(L10n.help("Which way the copies step"))
             control("Blur", \.lens.prismBlur, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-                .help("Soften the copies, more the farther they're pushed")
+                .help(L10n.help("Soften the copies, more the farther they're pushed"))
             control("Fringe", \.lens.prismFringe, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-                .help("Split each copy's red and blue apart, as glass does; 0 keeps the copies crisp")
+                .help(L10n.help("Split each copy's red and blue apart, as glass does; 0 keeps the copies crisp"))
             HStack(spacing: 10) {
                 Text("Direction")
                 CompositorSegmentedPicker("Direction", selection: Binding(get: { settings.lens.prismBothWays }, set: { new in update { $0.lens.prismBothWays = new } }),
                                          options: [false, true]) {
                     $0 ? Text("Both Ways") : Text("One Way")
                 }.fixedSize()
-                .help("Copies to one side of the picture, or out to both")
+                .help(L10n.help("Copies to one side of the picture, or out to both"))
             }
         case .bokeh:
             control("Size", \.lens.bokehRadius, range: LensEffectSettings.bokehSizes, unit: "%", decimals: 1, logarithmic: false)
-                .help("How far out of focus: the size of each disc")
+                .help(L10n.help("How far out of focus: the size of each disc"))
             control("Brightness", \.lens.bokehBrightness, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-                .help("How brightly lights open into discs")
+                .help(L10n.help("How brightly lights open into discs"))
             control("Ring", \.lens.bokehRing, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-                .help("Light gathered at each disc's rim, as some lenses draw it")
+                .help(L10n.help("Light gathered at each disc's rim, as some lenses draw it"))
             HStack(spacing: 10) {
                 Text("Shape")
                 Picker("Shape", selection: Binding(get: { settings.lens.bokehShape }, set: { new in update { $0.lens.bokehShape = new } })) {
                     ForEach(BokehShape.allCases, id: \.self) { Text($0.rawValue).tag($0) }
                 }
                 .labelsHidden().fixedSize()
-                .help("The aperture's shape: round wide open, a hexagon of blades, an anamorphic oval, or a cat's eye toward the edges")
+                .help(L10n.help("The aperture's shape: round wide open, a hexagon of blades, an anamorphic oval, or a cat's eye toward the edges"))
             }
         }
     }
@@ -623,8 +623,8 @@ struct GradientMapControls: View {
                 ColorSwatch(color: color(value))
             }
             .buttonStyle(.plain)
-            .help("Choose the \(title.lowercased()) color")
-            .accessibilityLabel("\(title) color")
+            .help(L10n.help("Choose the \(title.lowercased()) color"))
+            .accessibilityLabel(L10n.ax("\(title) color"))
             Text(title)
         }
     }

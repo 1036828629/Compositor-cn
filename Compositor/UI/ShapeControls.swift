@@ -25,14 +25,14 @@ struct ShapeControls: View {
                                      options: ShapeKind.allCases) {
                 Text($0.rawValue)
             }.fixedSize()
-            .help("Shift-U (or Tab) steps through Rectangle, Ellipse and Line")
+            .help(L10n.help("Shift-U (or Tab) steps through Rectangle, Ellipse and Line"))
             HStack(spacing: 6) {
-                Text(showsStroke ? "Fill" : "Color")
+                Text(L10n.ax(showsStroke ? "Fill" : "Color"))
                 Button { session.openShapeFillPicker() } label: {
                     ColorSwatch(color: Color(nsColor: session.displayedShapeFill.nsColor))
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Fill color")
+                .accessibilityLabel(L10n.ax("Fill color"))
                 .help(editsLine ? "Color of the selected line"
                       : session.shapeKind == .line ? "Color of the next line"
                       : editsSelection ? "Fill color of the selected shape"
@@ -45,7 +45,7 @@ struct ShapeControls: View {
                         ColorSwatch(color: Color(nsColor: session.displayedShapeStroke.nsColor))
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Stroke color")
+                    .accessibilityLabel(L10n.ax("Stroke color"))
                     Text("Width").scrubbable(sensitivity: 1, value: strokeWidth, range: 0...5000,
                                              onStart: session.beginShapeStyleEdit, onEnd: session.finishShapeStyleEdit)
                     // The slider covers everyday widths; typing or scrubbing reaches up to 5000.
@@ -58,7 +58,7 @@ struct ShapeControls: View {
                         .arrowSteps(value: { session.displayedStrokeWidth },
                                     change: { session.setDisplayedStrokeWidth($0) })
                 }
-                .help("Stroke drawn inside the shape, in pixels. 0 draws none")
+                .help(L10n.help("Stroke drawn inside the shape, in pixels. 0 draws none"))
             }
             if showsLine {
                 HStack(spacing: 6) {

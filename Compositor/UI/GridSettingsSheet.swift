@@ -58,7 +58,7 @@ struct GridSettingsSheet: View {
                     ForEach(GridAppearance.Preset.allCases) { Text($0.rawValue).tag($0) }
                 }.labelsHidden()
                 DialogColorSwatch(title: Self.colorPickerTitle, color: swatchColor, session: session)
-                    .help("Choose a custom grid color")
+                    .help(L10n.help("Choose a custom grid color"))
             }
             HStack {
                 Text("Style").frame(width: 110, alignment: .leading)
@@ -95,8 +95,8 @@ struct GridSettingsSheet: View {
                                            max(LayoutGrid.subdivisionRange.lowerBound, Int($0.rounded())))
                     })
             }
-            Text(valid ? "A subdivision every \(Double(grid.step).formatted(.number.precision(.fractionLength(0...2)))) pixels."
-                       : "Use gridlines every \(LayoutGrid.spacingRange.lowerBound)–\(LayoutGrid.spacingRange.upperBound.formatted()) pixels and \(LayoutGrid.subdivisionRange.lowerBound)–\(LayoutGrid.subdivisionRange.upperBound) subdivisions, no more than the pixels between gridlines.")
+            Text(L10n.ax(valid ? "A subdivision every \(Double(grid.step).formatted(.number.precision(.fractionLength(0...2)))) pixels."
+                       : "Use gridlines every \(LayoutGrid.spacingRange.lowerBound)–\(LayoutGrid.spacingRange.upperBound.formatted()) pixels and \(LayoutGrid.subdivisionRange.lowerBound)–\(LayoutGrid.subdivisionRange.upperBound) subdivisions, no more than the pixels between gridlines."))
                 .foregroundStyle(valid ? Color.secondary : Color.orange).font(.callout)
                 .fixedSize(horizontal: false, vertical: true)
             HStack {

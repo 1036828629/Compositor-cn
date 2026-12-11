@@ -8,15 +8,15 @@ struct TransformInspector: View {
     }
     var body: some View {
         HStack(spacing: 12) {
-          Text(session.transformTargetsMask ? "Transform Mask" : "Transform").font(ToolHeaderStyle.titleFont)
+          Text(L10n.ax(session.transformTargetsMask ? "Transform Mask" : "Transform")).font(ToolHeaderStyle.titleFont)
               .padding(.leading, 18)
           // Command flips Auto Select while it's held, and the box shows it flipped (see HeldModifiers).
           Toggle("Auto Select", isOn: Binding(get: { session.transformAutoSelect != held.contains(.command) },
                                               set: { session.transformAutoSelect = $0 != held.contains(.command) }))
-              .help("Select layers by clicking the canvas. Hold Command to turn it the other way while you click.")
+              .help(L10n.help("Select layers by clicking the canvas. Hold Command to turn it the other way while you click."))
               .accessibilityIdentifier("transformAutoSelect")
           Toggle("Show Controls", isOn: $session.showsTransformControls)
-              .help("Show the transform box and handles (⌘H). When hidden, drag anywhere to move the layer.")
+              .help(L10n.help("Show the transform box and handles (⌘H). When hidden, drag anywhere to move the layer."))
           ScrollView(.horizontal) {
             HStack(spacing: 12) {
             HStack(spacing: 12) {
@@ -27,13 +27,13 @@ struct TransformInspector: View {
                 // Shift flips the lock while dragging a handle, and the button shows it flipped.
                 Toggle(isOn: Binding(get: { session.locksTransformRatio != held.contains(.shift) },
                                      set: { session.locksTransformRatio = $0 != held.contains(.shift) })) { Image(systemName: "link") }
-                    .toggleStyle(.button).help("Lock aspect ratio. Hold Shift while dragging a handle to turn it the other way.")
+                    .toggleStyle(.button).help(L10n.help("Lock aspect ratio. Hold Shift while dragging a handle to turn it the other way."))
                 TransformValueField(label: "Scale", suffix: "%", fieldWidth: Self.scaleField, value: value.scalePercent(pixelSize: pixelSize), range: 0.1...30_000, finish: finish, returned: releaseFocus) { number in
                     change { value in
                         guard number > 0 else { return }
                         value = value.scaled(toPercent: number, pixelSize: pixelSize)
                     }
-                }.fixedSize().help("Scale width and height together, about the center")
+                }.fixedSize().help(L10n.help("Scale width and height together, about the center"))
                 TransformValueField(label: "°", fieldWidth: Self.shortField, value: value.rotation, range: -360...360, finish: finish, returned: releaseFocus) { number in
                     change { $0.rotation = number.truncatingRemainder(dividingBy: 360) }
                 }.fixedSize()
@@ -46,11 +46,11 @@ struct TransformInspector: View {
                     Button { change { $0.flipX.toggle() } } label: {
                         Image(systemName: "arrow.left.and.right.righttriangle.left.righttriangle.right")
                     }
-                    .help("Flip Horizontal").accessibilityLabel("Flip Horizontal")
+                    .help(L10n.help("Flip Horizontal")).accessibilityLabel(L10n.ax("Flip Horizontal"))
                     Button { change { $0.flipY.toggle() } } label: {
                         Image(systemName: "arrow.up.and.down.righttriangle.up.righttriangle.down")
                     }
-                    .help("Flip Vertical").accessibilityLabel("Flip Vertical")
+                    .help(L10n.help("Flip Vertical")).accessibilityLabel(L10n.ax("Flip Vertical"))
                 }
                 Divider().frame(height: 16)
 
@@ -186,7 +186,7 @@ private struct AlignButton: View {
     var body: some View {
         Button("Align") { showing.toggle() }
             .disabled(!session.canAlignLayers)
-            .help("Line layers up with each other, the selection, or the canvas when one is selected")
+            .help(L10n.help("Line layers up with each other, the selection, or the canvas when one is selected"))
             .popover(isPresented: $showing, arrowEdge: .bottom) {
                 // Horizontal on the top row, vertical below: align three ways, then distribute two.
                 VStack(alignment: .leading, spacing: 6) {

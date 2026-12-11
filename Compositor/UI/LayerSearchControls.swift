@@ -127,7 +127,7 @@ struct LayersHeader: View {
                 headerIcon("line.3.horizontal.decrease", active: !session.layerTypeFilter.isEmpty)
             }
             .buttonStyle(.plain)
-            .help("Show only some kinds of layer").accessibilityLabel("Filter the layer list")
+            .help(L10n.help("Show only some kinds of layer")).accessibilityLabel(L10n.ax("Filter the layer list"))
             .popover(isPresented: $isPresentingFilter) { typeFilterPopover }
         }
         // As tall as the search field, so the row keeps its height when the title turns into one.

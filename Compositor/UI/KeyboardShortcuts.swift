@@ -307,7 +307,7 @@ struct KeyboardShortcutsSettings: View {
                                                 recording = nil
                                             } label: { Image(systemName: "xmark.circle.fill") }
                                                 .buttonStyle(.borderless).foregroundStyle(.secondary)
-                                                .help("Remove this shortcut").padding(.trailing, 7)
+                                                .help(L10n.help("Remove this shortcut")).padding(.trailing, 7)
                                         }
                                     }
                             }

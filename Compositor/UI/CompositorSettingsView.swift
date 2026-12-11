@@ -106,9 +106,9 @@ private struct GeneralSettings: View {
                         }
                         .accessibilityHidden(true)
                         Spacer()
-                        Toggle("Allow MCP control", isOn: Binding(get: { access == .allowed }, set: {
+                        Toggle(L10n.ax("Allow MCP control", isOn: Binding(get: { access == .allowed }, set: {
                             access = $0 ? .allowed : .denied
-                        }))
+                        })))
                         .toggleStyle(.switch)
                         .controlSize(.small)
                         .labelsHidden()
@@ -243,7 +243,7 @@ private struct MCPClientRow: View {
                 HStack(spacing: 5) {
                     Text(client.rawValue).font(SettingsText.name)
                     if allowed, client == .chatGPT ? connect.chatGPTConnected : client == .claude && connect.claudeConnected {
-                        Circle().fill(.green).frame(width: 6, height: 6).accessibilityLabel("Connected")
+                        Circle().fill(.green).frame(width: 6, height: 6).accessibilityLabel(L10n.ax("Connected"))
                     }
                 }
                 Text(note).font(SettingsText.note).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
@@ -262,11 +262,11 @@ private struct MCPClientRow: View {
                 if connect.claudeConnected {
                     Button("Disconnect") { connect.disconnectClaude() }
                 } else {
-                    Button(connect.claudeWaiting ? "Open Again" : "Connect") { connect.connectClaude() }
+                    Button(L10n.ax(connect.claudeWaiting ? "Open Again" : "Connect")) { connect.connectClaude() }
                         .disabled(MCPConnect.installed([MCPConnect.claudeBundleID]) == nil)
                 }
             case .claudeCode:
-                Button(copied ? "Copied" : "Copy Setup") {
+                Button(L10n.ax(copied ? "Copied" : "Copy Setup")) {
                     NSPasteboard.general.clearContents()
                     NSPasteboard.general.setString(claudeCodeSetup, forType: .string)
                     copied = true

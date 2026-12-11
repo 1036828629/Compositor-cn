@@ -96,7 +96,7 @@ final class ProjectController {
             panel.canChooseFiles = false
             panel.canCreateDirectories = true
             panel.title = "Export \(layers.count) Layers as PNGs"
-            panel.message = "Choose a folder for the layers’ PNGs."
+            panel.message = L10n.msg("Choose a folder for the layers’ PNGs.")
             panel.prompt = "Export"
             guard await run(panel), let url = panel.url else { return }
             urls = names.map { url.appendingPathComponent($0) }
@@ -125,7 +125,7 @@ final class ProjectController {
         if !empty.isEmpty {
             let alert = NSAlert()
             alert.messageText = empty.count == 1 ? "“\(empty[0])” has nothing to export" : "\(empty.count) layers have nothing to export"
-            alert.informativeText = "A layer with no visible pixels, such as an adjustment layer, isn’t saved as a PNG."
+            alert.informativeText = L10n.msg("A layer with no visible pixels, such as an adjustment layer, isn’t saved as a PNG.")
             alert.addButton(withTitle: "OK")
             _ = await show(alert)
         }
@@ -475,8 +475,8 @@ final class ProjectController {
         await finishWriting()
         guard session.isModified, session.document != nil else { return true }
         let alert = NSAlert()
-        alert.messageText = "Save changes to \(savePromptName)?"
-        alert.informativeText = "Your changes will be lost if you don’t save them."
+        alert.messageText = L10n.msg("Save changes to \(savePromptName)?")
+        alert.informativeText = L10n.msg("Your changes will be lost if you don’t save them.")
         alert.addButton(withTitle: "Save")
         alert.addButton(withTitle: "Cancel")
         alert.addButton(withTitle: "Don’t Save")

@@ -21,7 +21,7 @@ import Sparkle
         let downloaded = state.stage != .notDownloaded
         let alert = NSAlert()
         alert.icon = NSApp.applicationIconImage
-        alert.messageText = "A new version of \(name) is available!"
+        alert.messageText = L10n.msg("A new version of \(name) is available!")
         alert.informativeText = downloaded
             ? "\(name) \(appcastItem.displayVersionString) is ready to install — you have \(current)."
             : "\(name) \(appcastItem.displayVersionString) is now available — you have \(current). Would you like to download it now?"

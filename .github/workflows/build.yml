@@ -1,0 +1,80 @@
+name: Build Chinese
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build macOS (zh-Hans)
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Select Xcode 26.6
+        run: sudo xcode-select -s /Applications/Xcode_26.6.app
+
+      - name: Resolve Swift packages
+        run: >
+          xcodebuild -resolvePackageDependencies
+          -project Compositor.xcodeproj
+          -scheme Compositor
+          -onlyUsePackageVersionsFromResolvedFile
+
+      - name: Build app
+        run: >
+          xcodebuild build
+          -project Compositor.xcodeproj
+          -scheme Compositor
+          -destination 'platform=macOS,arch=arm64'
+          -configuration Release
+          -derivedDataPath DerivedData
+          CODE_SIGN_IDENTITY=-
+          GCC_OPTIMIZATION_LEVEL=s
+          SWIFT_OPTIMIZATION_LEVEL=-O
+
+      - name: Locate built app
+        id: app
+        run: |
+          APP=$(find DerivedData/Build/Products/Release -name "Compositor.app" -type d | head -1)
+          if [ -z "$APP" ]; then
+            echo "::error::Compositor.app not found in build products"
+            exit 1
+          fi
+          echo "path=$APP" >> "$GITHUB_OUTPUT"
+          echo "Found: $APP"
+          ls "$APP/Contents/Resources/" | head -10
+
+      - name: Package DMG
+        run: |
+          APP="${{ steps.app.outputs.path }}"
+          STAGING=$(mktemp -d)
+          cp -R "$APP" "$STAGING/Compositor.app"
+          ln -s /Applications "$STAGING/Applications"
+          hdiutil create -volname "Compositor" -srcfolder "$STAGING" -ov -format UDZO \
+            Compositor-zh-Hans.dmg
+          APP_SIZE=$(du -h Compositor-zh-Hans.dmg | cut -f1)
+          echo "DMG created: $APP_SIZE"
+
+      - name: Upload DMG artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: Compositor-zh-Hans-dmg
+          path: Compositor-zh-Hans.dmg
+          retention-days: 90
+          if-no-files-found: error
+
+      - name: Create release
+        if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Compositor-zh-Hans.dmg
+          generate_release_notes: true
+          draft: false
+          prerelease: true
