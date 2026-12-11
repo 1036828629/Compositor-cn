@@ -387,7 +387,7 @@ struct CameraRawMixerControls: View {
                 pointSlider("Saturation Range", \.saturationRange, help: "How far in saturation the adjustment reaches.", range: 0.05...1, reset: 0.4)
                 pointSlider("Luminance Range", \.luminanceRange, help: "How far in brightness the adjustment reaches.", range: 0.05...1, reset: 0.4)
                 Toggle(L10n.ax("Visualize Range"), isOn: Binding(get: { raw.mixer.points[edit?.cameraRawPointIndex ?? 0].visualize },
-                                                       set: { value in updatePoint { $0.visualize = value } })))
+                                                       set: { value in updatePoint { $0.visualize = value } }))
                     .help(L10n.help("Dims the picture outside this color's range. It is not kept when you press OK."))
             }
         }

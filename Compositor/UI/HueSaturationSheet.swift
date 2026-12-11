@@ -53,7 +53,7 @@ struct HueSaturationSheet: View {
                 Toggle(L10n.ax("Colorize"), isOn: Binding(get: { current.colorize }, set: { colorize in
                     // Photoshop starts colorizing at hue 0, saturation 25.
                     settings.wrappedValue = colorize ? .colorizeStart : HueSaturationSettings()
-                })))
+                }))
                 // Not for an adjustment layer: its eye in the layers panel shows the picture without it.
                 if session.adjustmentOriginal == nil { Toggle("Preview", isOn: preview) }
                 Button("Reset") { settings.wrappedValue = current.colorize ? .colorizeStart : HueSaturationSettings() }

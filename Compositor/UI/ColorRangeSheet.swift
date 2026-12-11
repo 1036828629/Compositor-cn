@@ -35,7 +35,7 @@ struct ColorRangeSheet: View {
                     })
             }
             .help(L10n.help("How far a color may be from the picked ones and still be selected"))
-            Toggle(L10n.ax("Invert"), isOn: Binding(get: { edit?.invert ?? false }, set: { edit?.invert = $0; session.updateColorRange() })))
+            Toggle(L10n.ax("Invert"), isOn: Binding(get: { edit?.invert ?? false }, set: { edit?.invert = $0; session.updateColorRange() }))
                 .help(L10n.help("Select everything except those colors, such as all but a green screen"))
             if let error = edit?.error {
                 Text(error).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)

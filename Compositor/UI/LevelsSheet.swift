@@ -77,7 +77,7 @@ struct LevelsSheet: View {
             if session.adjustmentOriginal == nil {
                 Toggle(L10n.ax("Preview"), isOn: Binding(get: { edit?.preview ?? true }, set: {
                     session.updateLevels(settings, preview: $0)
-                }))).configuredNativeShortcut("p", modifiers: .option)
+                })).configuredNativeShortcut("p", modifiers: .option)
             }
             Text(L10n.ax(session.adjustmentOriginal != nil ? "Underlying pixels · alpha-weighted histogram" : session.selection == nil ? "Original pixels · alpha-weighted histogram" : "Original pixels · selection and alpha-weighted histogram"))
                 .font(.caption).foregroundStyle(.secondary)
